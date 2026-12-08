@@ -1,0 +1,25 @@
+*{
+  margin: 0;
+}
+
+main{
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+section{
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.button-div{
+  display: flex;
+  gap: 1rem;
+}
+
+.flex-gap{
+  display: flex;
+  gap: 1rem;
+}
