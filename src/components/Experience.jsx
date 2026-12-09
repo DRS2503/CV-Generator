@@ -20,18 +20,36 @@ export function Experience({ isEdit }) {
     setEntries([...entries, createEntry()]);
   }
 
-function onDelete(id){
-  setEntries(prev => prev.filter(entry => 
-    entry.id !== id
-  ))
-}
+  function onDelete(id) {
+    setEntries(prev => prev.filter(entry =>
+      entry.id !== id
+    ))
+  }
 
-function updateEntry(id, changes){
-  setEntries(prev => prev.map(entry => 
-    entry.id === id ? {...entry, ...changes} : entry
-  ))
-}
+  function updateEntry(id, changes) {
+    setEntries(prev => prev.map(entry =>
+      entry.id === id ? { ...entry, ...changes } : entry
+    ))
+  }
 
+  if (isEdit) {
+    return (
+      <>
+        {entries.map(entry =>
+          <ExperienceEntry
+            key={entry.id}
+            entry={entry}
+            isEdit={isEdit}
+            updateEntry={updateEntry}
+            onDelete={onDelete}
+          />
+        )}
+        <div>
+          <button onClick={addEntry}>Add Work</button>
+        </div>
+      </>
+    )
+  }
   return (
     <>
       {entries.map(entry =>
@@ -43,9 +61,6 @@ function updateEntry(id, changes){
           onDelete={onDelete}
         />
       )}
-      <div>
-        <button onClick={addEntry}>Add</button>
-      </div>
     </>
   )
 }
