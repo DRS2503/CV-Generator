@@ -2,10 +2,10 @@ import { useState } from 'react'
 
 export function PersonalInfo({ isEdit }){
   const [info, setInfo] = useState({
-    first:"Derek", 
-    last:"Schramm", 
-    tel:"111-111-1111", 
-    email:"drschramm@gmail.com"
+    first:"", 
+    last:"", 
+    tel:"", 
+    email:""
   })
 
   function handleChange(e){
@@ -28,20 +28,20 @@ export function PersonalInfo({ isEdit }){
   return(
     <section>
         <div className='label-container'>
-          <label for='first'>First Name:</label>
+          <label htmlFor='first'>First Name: </label>
           <input value={info.first} id='first' name='first' type='text' onChange={handleChange}></input>
         </div>
         <div className='label-container'>
-          <label for='last'>Last Name:</label>
-          <input value={info.last} id='last' name='last' type='text'></input>
+          <label htmlFor='last'>Last Name: </label>
+          <input value={info.last} id='last' name='last' type='text' onChange={handleChange}></input>
         </div>
         <div className='label-container'>
-          <label for='tel'>Phone:</label>
-          <input value={info.tel} id='tel' name='tel' type='text'></input>
+          <label htmlFor='tel'>Phone: </label>
+          <input value={info.tel} id='tel' name='tel' type='text' onChange={handleChange}></input>
         </div>
         <div className='label-container'>
-          <label for='email'>Email:</label>
-          <input value={info.email} id='email' name='email' type='text'></input>
+          <label htmlFor='email'>Email: </label>
+          <input value={info.email} id='email' name='email' type='text' onChange={handleChange}></input>
         </div>
     </section>
     )
