@@ -35,6 +35,12 @@ export function Experience({ isEdit }) {
   if (isEdit) {
     return (
       <>
+        <div className="flex-between">
+          <h2>Work Experience</h2>
+          <div>
+            <button onClick={addEntry}>Add Work</button>
+          </div>
+        </div>
         {entries.map(entry =>
           <ExperienceEntry
             key={entry.id}
@@ -44,9 +50,6 @@ export function Experience({ isEdit }) {
             onDelete={onDelete}
           />
         )}
-        <div>
-          <button onClick={addEntry}>Add Work</button>
-        </div>
       </>
     )
   }

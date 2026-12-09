@@ -33,6 +33,13 @@ export function Education({ isEdit }) {
   if (isEdit) {
     return (
       <>
+        <div className="flex-between">
+          <h2>Education</h2>
+          <div>
+            <button onClick={addEntry}>Add Education</button>
+          </div>
+        </div>
+        
         {entries.map(entry =>
           <EducationEntry
             key={entry.id}
@@ -42,13 +49,10 @@ export function Education({ isEdit }) {
             handleChange={handleChange}
           />
         )}
-        <div>
-          <button onClick={addEntry}>Add Education</button>
-        </div>
       </>
     )
   }
-  
+
   return (
     <>
       {entries.map(entry =>

@@ -11,20 +11,17 @@ export function ExperienceEntry({ isEdit, entry, onDelete, updateEntry }) {
     return (
       <div className="entry">
         <div className="flex-between">
-          <h3>{entry.company}</h3>
+          <h4>{entry.company}</h4>
           <p>{entry.startDate} – {entry.endDate}</p>
         </div>
         <i>{entry.role}</i>
-        <p>{entry.description}</p>
-
-
+        <p className="description-p">{entry.description}</p>
       </div>
     )
   }
 
   return (
     <section>
-      <h2>Work Experience</h2>
       <div className='flex-gap'>
         <div className='label-container'>
           <label htmlFor='company'>Company: </label>
@@ -45,9 +42,9 @@ export function ExperienceEntry({ isEdit, entry, onDelete, updateEntry }) {
             <input value={entry.endDate} id='endDate' name='endDate' type='text' onChange={handleChange}></input>
         </div>
       </div>
-      <div className='label-container'>
+      <div className='label-textarea'>
           <label htmlFor='description'>Description: </label>
-          <input value={entry.description} id='description' name='description' type='text' onChange={handleChange}></input>
+          <textarea rows='6' cols='80' value={entry.description} id='description' name='description' type='text' onChange={handleChange}></textarea>
       </div>
       <div>
         <button onClick={() => onDelete(entry.id)}>Delete</button>

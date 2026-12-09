@@ -15,8 +15,8 @@ export function PersonalInfo({ isEdit }){
 
   if(!isEdit){
     return(
-      <section>
-        <h1>{info.first} {info.last}</h1>
+      <section className='personal-info'>
+        <h1 className='title'>{info.first} {info.last}</h1>
         <div className='flex-gap'>
           <p>{info.tel}</p>
           <p>{info.email}</p>

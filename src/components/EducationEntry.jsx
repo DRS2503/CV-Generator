@@ -10,12 +10,12 @@ export function EducationEntry({ entry, isEdit, deleteEntry, handleChange }) {
       <>
         <div className="entry">
           <div className="flex-between">   
-            <h3>{entry.university}</h3>
-            <p>{entry.year}</p>
+            <h4>{entry.university}</h4>
+            <p>Graduated: {entry.year}</p>
           </div>
           <div className="flex-between">
-            <p>{entry.degree}</p>
-            <p>{entry.gpa}</p>
+            <i>{entry.degree}</i>
+            <p>GPA: {entry.gpa}</p>
           </div>
         </div>
       </>
@@ -24,7 +24,6 @@ export function EducationEntry({ entry, isEdit, deleteEntry, handleChange }) {
 
   return(
     <section>
-      <h2>Education</h2>
       <div className='flex-gap'>
         <div className='label-container'>
           <label htmlFor='university'>University: </label>
